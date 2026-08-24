@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   THEME
+   Semantic shadcn tokens map onto Watch's own palette so every
+   shadcn/ui primitive (Button, Card, Table, Switch, ...) inherits
+   the terminal look for free. A handful of extra tokens — up/down,
+   series, rail, brand-wash — cover the bespoke data-viz pieces
+   shadcn has no opinion about.
+   ============================================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Watch-specific surfaces & data-viz marks, exposed as utilities
+     (bg-plane, bg-rail, text-up, border-rule, ...). */
+  --color-plane: var(--plane);
+  --color-rail: var(--rail);
+  --color-raised: var(--raised);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-grid: var(--grid);
+  --color-baseline: var(--baseline);
+  --color-brand: var(--brand);
+  --color-brand-wash: var(--brand-wash);
+  --color-on-brand: var(--on-brand);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-up-text: var(--up-text);
+  --color-down-text: var(--down-text);
+  --color-track: var(--track);
+  --color-series: var(--series);
+  --color-series-wash: var(--series-wash);
+  --color-cat1: var(--cat1);
+  --color-cat2: var(--cat2);
+  --color-cat3: var(--cat3);
+  --color-cat-cash: var(--cat-cash);
+}
+
+:root {
+  /* surfaces */
+  --plane: #e8eae6;
+  --background: #e8eae6;
+  --surface: #f7f8f5;
+  --raised: #ffffff;
+  --rail: #eff1ec;
+
+  /* text */
+  --ink: #14171a;
+  --foreground: #14171a;
+  --ink-2: #4c5257;
+  --muted-foreground: #646b70;
+
+  /* lines */
+  --rule: #d6d9d3;
+  --grid: #e2e4de;
+  --baseline: #c3c6c0;
+
+  /* data marks */
+  --series: #4a3aa7;
+  --series-wash: rgba(74, 58, 167, 0.1);
+  --up: #0ca30c;
+  --down: #d03b3b;
+  --up-text: #006300;
+  --down-text: #a52a2a;
+  --track: #dde0da;
+  --cat1: #2a78d6;
+  --cat2: #eb6834;
+  --cat3: #1baf7a;
+  --cat-cash: #9aa1a6;
+
+  /* brand chrome — never a data mark */
+  --brand: #8a5d0b;
+  --brand-wash: rgba(138, 93, 11, 0.1);
+  --on-brand: #ffffff;
+
+  /* shadcn semantic tokens, mapped onto the above */
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--plane);
+  --secondary: var(--raised);
+  --secondary-foreground: var(--ink);
+  --muted: var(--rail);
+  --accent: var(--brand-wash);
+  --accent-foreground: var(--ink);
+  --destructive: var(--down);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--brand);
+  --chart-1: var(--series);
+  --chart-2: var(--cat1);
+  --chart-3: var(--cat2);
+  --chart-4: var(--cat3);
+  --chart-5: var(--cat-cash);
+  --radius: 0.5rem;
+
+  --sidebar: var(--rail);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--plane);
+  --sidebar-accent: var(--brand-wash);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--brand);
+
+  --shadow-terminal: 0 1px 2px rgba(20, 23, 26, 0.05), 0 12px 28px -22px rgba(20, 23, 26, 0.4);
+  --rail-w: 15rem;
+  --top-h: 3.5rem;
+}
+
+.dark {
+  --plane: #0d0f11;
+  --background: #0d0f11;
+  --surface: #16191b;
+  --raised: #1d2124;
+  --rail: #111416;
+
+  --ink: #e9ecea;
+  --foreground: #e9ecea;
+  --ink-2: #aeb5b9;
+  --muted-foreground: #7c8489;
+
+  --rule: #262b2e;
+  --grid: #232729;
+  --baseline: #333a3e;
+
+  --series: #9085e9;
+  --series-wash: rgba(144, 133, 233, 0.13);
+  --up: #0ca30c;
+  --down: #d03b3b;
+  --up-text: #0ca30c;
+  --down-text: #ef7a6f;
+  --track: #2a2f33;
+  --cat1: #3987e5;
+  --cat2: #d95926;
+  --cat3: #199e70;
+  --cat-cash: #6e767c;
+
+  --brand: #e8b14a;
+  --brand-wash: rgba(232, 177, 74, 0.13);
+  --on-brand: #0d0f11;
+
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--plane);
+  --secondary: var(--raised);
+  --secondary-foreground: var(--ink);
+  --muted: var(--rail);
+  --accent: var(--brand-wash);
+  --accent-foreground: var(--ink);
+  --destructive: var(--down);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--brand);
+  --chart-1: var(--series);
+  --chart-2: var(--cat1);
+  --chart-3: var(--cat2);
+  --chart-4: var(--cat3);
+  --chart-5: var(--cat-cash);
+
+  --sidebar: var(--rail);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--plane);
+  --sidebar-accent: var(--brand-wash);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--brand);
+
+  --shadow-terminal: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 28px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* Colorblind-safe mode: green -> blue for "up" (protanopia/deuteranopia
+   collapse green and red toward each other). The purple series line also
+   drops to neutral gray since violet/blue collapse under protanopia. */
+.colorblind-safe {
+  --up: #2a78d6;
+  --up-text: #1c5cab;
+  --series: #646b70;
+  --series-wash: rgba(100, 107, 112, 0.14);
+}
+.dark .colorblind-safe {
+  --up: #3987e5;
+  --up-text: #86b6ef;
+  --series: #8a9298;
+  --series-wash: rgba(138, 146, 152, 0.16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .font-mono-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* ============================================================
+   APP SHELL
+   A CSS-grid frame — brand cell + rail share a width driven by
+   --rail-w, collapsed by toggling .rail-collapsed. Below 1024px the
+   rail/brand cells drop out and MobileNav takes over navigation.
+   ============================================================ */
+@layer components {
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-rows: var(--top-h) minmax(0, 1fr);
+    grid-template-areas: "brand top" "rail main";
+    min-height: 100vh;
+  }
+  .shell.rail-collapsed {
+    --rail-w: 3.75rem;
+  }
+  .shell-brand {
+    grid-area: brand;
+  }
+  .shell-top {
+    grid-area: top;
+  }
+  .shell-rail {
+    grid-area: rail;
+    min-height: 0;
+  }
+  .shell-main {
+    grid-area: main;
+    min-width: 0;
+  }
+  @media (max-width: 1024px) {
+    .shell,
+    .shell.rail-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "top" "main";
+    }
+    .shell-brand,
+    .shell-rail {
+      display: none;
+    }
+  }
+}
